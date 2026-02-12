@@ -105,9 +105,17 @@ const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
             </p>
             <div className="text-xs text-slate-400 grid grid-cols-1 gap-1 text-center font-mono">
               <span>finance.lead@sxc.ac.id / password</span>
+              <span>finance.analyst@sxc.ac.id / password</span>
               <span>hr.director@sxc.ac.id / password</span>
+              <span>hr.staff@sxc.ac.id / password</span>
               <span>ops.manager@sxc.ac.id / password</span>
+              <span>ops.staff@sxc.ac.id / password</span>
+              <span>marketing.head@sxc.ac.id / password</span>
+              <span>marketing.staff@sxc.ac.id / password</span>
+              <span>tech.lead@sxc.ac.id / password</span>
+              <span>tech.analyst@sxc.ac.id / password</span>
               <span>admin@sxc.ac.id / admin</span>
+              <span></span>
             </div>
           </div>
         </div>

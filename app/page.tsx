@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   LayoutDashboard,
   Briefcase,
@@ -17,6 +18,7 @@ import { useAppController } from "@/hooks/useAppController";
 import { renderActiveView } from "@/lib/view";
 import LoginView from "@/components/LoginView";
 import SidebarItem from "@/components/SidebarItem";
+import CreateReportModal from "@/components/CreateReportModal";
 
 export default function App() {
   const {
@@ -32,6 +34,8 @@ export default function App() {
     navigate,
     navigateFromMobile,
   } = useAppController();
+
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
 
   const viewNode = renderActiveView({
     activeView,
@@ -159,7 +163,10 @@ export default function App() {
               >
                 {currentUser.name}
               </div>
-              <button className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold px-4 py-2 rounded-lg transition-all shadow-[0_0_15px_rgba(37,99,235,0.3)]">
+              <button
+                onClick={() => setIsReportModalOpen(true)}
+                className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold px-4 py-2 rounded-lg transition-all shadow-[0_0_15px_rgba(37,99,235,0.3)]"
+              >
                 Create Report
               </button>
             </div>
@@ -238,6 +245,13 @@ export default function App() {
             </div>
           </div>
         )}
+
+        {/* Create Report Modal */}
+        <CreateReportModal
+          isOpen={isReportModalOpen}
+          onClose={() => setIsReportModalOpen(false)}
+          user={currentUser}
+        />
       </div>
     </div>
   );
